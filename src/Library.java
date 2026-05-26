@@ -2,9 +2,11 @@ import java.util.HashMap;
 
 public class Library {
 	
-	HashMap<String, Book> books = new HashMap<>();
-	HashMap<String, Member> members = new HashMap<>();
-	HashMap<String, Admin> admins = new HashMap<>();
+	private int memberCount = 0;
+	
+	private HashMap<String, Book> books = new HashMap<>();
+	private HashMap<String, Member> members = new HashMap<>();
+	private HashMap<String, Admin> admins = new HashMap<>();
 	
 	public Library() {
 		
@@ -12,9 +14,9 @@ public class Library {
 		books.put("B002", new Book("The Hobbit", "J.R.R. Tolkien", 1937, "Fantasy", 16, "B002"));
 		books.put("B003", new Book("The Great Gatsby", "F. Scott Fitzgerald", 1925, "Tragedy", 18, "B003"));
 		
-		admins.put("admin1", new Admin("Me", "boomshakalaka", "admin1", this));
-	    admins.put("admin2", new Admin("AnotherMe", "justboom", "admin2", this));
-	    admins.put("admin3", new Admin("ThirdMe", "notshakalaka", "admin3", this));
+		admins.put("admin1", new Admin("Me", "boomshakalaka", "admin1"));
+	    admins.put("admin2", new Admin("AnotherMe", "justboom", "admin2"));
+	    admins.put("admin3", new Admin("ThirdMe", "notshakalaka", "admin3"));
 		
 	}
 	
@@ -98,7 +100,8 @@ public class Library {
 	
 	public void addMember(String name, String email, String password, String membership) {
 		
-		String id = "M" + (members.size() + 1);
+		memberCount++;
+		String id = "M" + memberCount;
 		Member member = new Member(name, email, password, membership, id);
 		members.put(id, member);
 		
@@ -106,7 +109,7 @@ public class Library {
 	
 	public void addAdmin(String name, String password, String id) {
 		
-		Admin admin = new Admin(name, password, id, this);
+		Admin admin = new Admin(name, password, id);
 		admins.put(id, admin);
 		
 	}
@@ -129,6 +132,23 @@ public class Library {
 			}
 		}
 		return null;
+	}
+	
+	public void addBook(String name, String author, int year, String genre, int totalCopies, String id) {
+		Book book = new Book(name, author, year, genre, totalCopies, id);
+		books.put(id, book);
+	}
+	
+	public void removeBook(String bookId) {
+		books.remove(bookId);
+	}
+	
+	public void removeMember(String memberId) {
+		members.remove(memberId);
+	}
+	
+	public boolean hasMembers() {
+		return !members.isEmpty();
 	}
 	
 }

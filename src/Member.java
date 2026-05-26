@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.time.LocalDate;
+import java.util.Map;
 
 public class Member {
 
@@ -5,7 +8,7 @@ public class Member {
 	private String email;
 	private String password;
 	private String membership;
-	private int borrowedBooks;
+	private HashMap<Book, LocalDate> borrowedBooks = new HashMap<>();
 	private String id;
 	
 	public Member(String username, String email, String password, String membership, String id) {
@@ -33,44 +36,28 @@ public class Member {
 		return this.membership;
 	}
 	
-	public int getBorrowedBooks() {
-		return this.borrowedBooks;
+	public void showBorrowedBooks() {
+	    for(Map.Entry<Book, LocalDate> entry : borrowedBooks.entrySet()) {
+	        System.out.println(entry.getKey() + " | Due: " + entry.getValue());
+	    }
 	}
 	
 	public String getId() {
 		return this.id;
 	}
 	
-	public void borrowBook() {
-		borrowedBooks++;
+	public void borrowBook(Book book, LocalDate dueDate) {
+		borrowedBooks.put(book, dueDate);
 	}
 	
-	public void returnBook() {
-		borrowedBooks-- ;
+	public void returnBook(Book book) {
+		borrowedBooks.remove(book);
 	}
 	
-	public boolean canBorrowPremium() {
-		
-		boolean canBorrow = false;
-		
-		if(borrowedBooks < 5) {
-			canBorrow = true;
-			return canBorrow;
-		}
-		return canBorrow;
+	public boolean canBorrow() {
+	    if(membership.equalsIgnoreCase("premium")) return borrowedBooks.size() < 5;
+	    return borrowedBooks.size() < 2; // normal
 	}
-	
-	public boolean canBorrowNormal() {
-		
-		boolean canBorrow = false;
-		
-		if(borrowedBooks < 2) {
-			canBorrow = true;
-			return canBorrow;
-		}
-		return canBorrow;
-	}
-	
 	
 	@Override
 	public String toString() {

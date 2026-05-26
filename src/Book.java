@@ -48,17 +48,33 @@ public class Book {
 	    return this.availableCopies;
 	}
 	
-	public void returnBook() {
+	public boolean returnBook() {
+		
+		if(availableCopies == totalCopies) {
+			System.out.println("You cannot return this book!");
+			return false;
+		}
+		
 		availableCopies++;
+		return true;
+		
 	}
 	
-	public void borrowBook() {
+	public boolean borrowBook() {
+		
+		if(availableCopies == 0) {
+			System.out.println("You cannot borrow this book!");
+			return false;
+		}
+		
 		availableCopies--;
+		return true;
+		
 	}
 	
 	@Override
 	public String toString() {
-		return this.name + " | " + this.author + " | " + this.genre + " | " + this.year + " | " + this.availableCopies;
+		return this.id + " | " + this.name + " | " + this.author + " | " + this.genre + " | " + this.year + " | " + this.availableCopies;
 	}
 	
 }
