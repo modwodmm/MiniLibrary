@@ -35,7 +35,11 @@ public class Member {
 	public String getMembership() {
 		return this.membership;
 	}
-	
+
+	public HashMap<Book, LocalDate> getBorrowedBooks(){
+		return borrowedBooks;
+	}
+
 	public void showBorrowedBooks() {
 	    for(Map.Entry<Book, LocalDate> entry : borrowedBooks.entrySet()) {
 	        System.out.println(entry.getKey() + " | Due: " + entry.getValue());

@@ -19,6 +19,9 @@ public class MemberMenu {
 		while(inMM) {
 			boolean correctInput = false;
 			int choice = 0;
+			if(borrowing.notification(currentMember)){
+				System.out.println("You have a book to return!");
+			}
 			while(!correctInput) {
 				try {
 					System.out.println("Choose one of the following:");

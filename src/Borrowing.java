@@ -24,5 +24,16 @@ public class Borrowing {
 			currentMember.returnBook(book);
 		}
 	}
+
+	public boolean notification(Member currentMember){
+		LocalDate today = LocalDate.now();
+		for(LocalDate dueDate : currentMember.getBorrowedBooks().values()){
+			if(today.equals(dueDate)){
+				return true;
+			}
+		}
+		return false;
+	}
+
 	
 }
